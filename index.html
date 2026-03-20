@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Report</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @keyframes snowfall {
+      0% { transform: translateY(-10%) translateX(0); opacity: 1; }
+      50% { transform: translateY(50%) translateX(20px); }
+      100% { transform: translateY(110%) translateX(-10px); opacity: 0.3; }
+    }
+
+    @keyframes snowfall2 {
+      0% { transform: translateY(-10%) translateX(0); opacity: 0.8; }
+      50% { transform: translateY(50%) translateX(-15px); }
+      100% { transform: translateY(110%) translateX(10px); opacity: 0.2; }
+    }
+
+    .snowflake {
+      position: fixed;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 0;
+      animation: snowfall linear infinite;
+    }
+
+    .snowflake:nth-child(odd) {
+      animation-name: snowfall2;
+    }
+
+    .image-block img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .frost-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 215, 225, 0.5);
+    }
+  </style>
+
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto relative" style="background: linear-gradient(170deg, #1B2A3A 0%, #2C4257 40%, #3A5A72 70%, #4A6E87 100%); font-family: 'DM Sans', sans-serif;">
+
+   <!-- Snow -->
+   <div id="snow-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+   <!-- Content -->
+   <div class="relative z-10 max-w-3xl mx-auto px-4 py-10 sm:px-8 sm:py-14">
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+     <div class="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full" style="background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: 13px;">
+       <span>❄️</span> <span>Report 2025</span>
+     </div>
+
+     <h1 class="text-4xl sm:text-5xl font-bold mb-3" style="font-family: 'Lora', serif; color: #E8F1F8;">Report 1</h1>
+     <p class="text-lg" style="color: rgba(255,255,255,0.7); font-family: 'Lora', serif;">User Ban Report</p>
+
+     <div class="flex items-center justify-center gap-3 text-sm mt-4" style="color: rgba(255,255,255,0.5);">
+       <span id="date-display"></span>
+     </div>
+    </div>
+
+    <!-- Report -->
+    <div class="frost-card rounded-2xl p-6 sm:p-10 shadow-xl mb-6 space-y-6">
+
+     <div class="flex items-start gap-3">
+       <span style="font-size: 24px; color: #FF6B6B;">✓</span>
+       <div>
+         <h2 class="text-2xl font-bold mb-2" style="font-family: 'Lora', serif; color: #1B2A3A;">
+           hey0455 was banned
+         </h2>
+         <p style="font-family: 'Lora', serif; color: #2C3E50;">
+           <strong>Reason:</strong> Advertising
+         </p>
+       </div>
+     </div>
+
+     <!-- Divider -->
+     <div class="flex items-center gap-3 py-3 px-3">
+       <div class="flex-1 h-px" style="background: linear-gradient(90deg, transparent, #B0C7D6, transparent);"></div>
+       <span style="color:#8DA4B8; font-size:12px;">❄</span>
+       <div class="flex-1 h-px" style="background: linear-gradient(90deg, transparent, #B0C7D6, transparent);"></div>
+     </div>
+
+     <!-- ✅ FIXED IMAGE -->
+     <div class="image-block">
+       <img src="https://files.catbox.moe/2ditut.jpg"
+            alt="Evidence of advertising"
+            loading="lazy"
+            onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+
+    </div>
+   </div>
+  </div>
+
+  <script>
+    function createSnow() {
+      const container = document.getElementById('snow-container');
+      const flakes = ['❄', '❅', '❆', '·', '•'];
+      for (let i = 0; i < 30; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        s.style.left = Math.random() * 100 + '%';
+        s.style.fontSize = (8 + Math.random() * 12) + 'px';
+        s.style.animationDuration = (8 + Math.random() * 12) + 's';
+        s.style.animationDelay = Math.random() * 10 + 's';
+        container.appendChild(s);
+      }
+    }
+    createSnow();
+
+    document.getElementById('date-display').textContent =
+      new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+  </script>
+ </body>
+</html>
